@@ -2,7 +2,9 @@
 // All music data comes from ./theory.js (Node-verified). Shared chrome from
 // @fretworks/design. Design choices locked in CLAUDE.md (mockup v6).
 import { useEffect, useRef, useState } from "react";
-import { AppHeader, TabBar } from "@fretworks/design";
+import { AppHeader, TabBar, SupportBanner, TextSizeSetting, AboutCard } from "@fretworks/design";
+// Build stamp (vite.config.js define), shown in Settings → About.
+const BUILD_ID = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "dev";
 import {
   MAJ, MIN, MIN_ROOT, MAJ_PC, MIN_PC, SIGNATURE, diatonic, diatonicMajor, accidentalPositions, keyName, signatureText, chordFreqs,
 } from "./theory.js";
@@ -561,6 +563,19 @@ function genQuestion(mode) {
   return { q: `Which major key has ${s.count} ${s.count === 1 ? s.type : s.type + "s"}?`, opts: shuffle([correct, ...pool]), correct, why: `${correct} — ${signatureText(c)}.` };
 }
 
+// Settings, the toolbox's standard layout (Nov 2026): the Ko-fi banner, then
+// text size, then About. The circle's own choices (home key, toggles, lock)
+// are remembered as you use them, so there is nothing else to set here.
+function SettingsTab() {
+  return (
+    <div style={{ padding: "14px 2px" }}>
+      <SupportBanner />
+      <TextSizeSetting accent={AMBER} ink={INK} />
+      <AboutCard buildId={BUILD_ID} accent={AMBER} ink={INK} />
+    </div>
+  );
+}
+
 function QuizTab() {
   const [mode, setMode] = useState("mixed");
   const [q, setQ] = useState(() => genQuestion("mixed"));
@@ -638,6 +653,7 @@ const TABS = [
   { id: "circle", icon: "🧭", label: "Circle" },
   { id: "write", icon: "✍️", label: "Write" },
   { id: "quiz", icon: "❓", label: "Quiz" },
+  { id: "settings", icon: "⚙️", label: "Settings" },
 ];
 
 export default function App() {
@@ -661,6 +677,7 @@ export default function App() {
         {tab === "circle" && <CircleTab home={home} setHome={setHome} tg={tg} setTg={setTg} audio={audio} locked={locked} setLocked={setLocked} />}
         {tab === "write" && <WriteTab home={home} setHome={setHome} audio={audio} />}
         {tab === "quiz" && <QuizTab />}
+        {tab === "settings" && <SettingsTab />}
       </main>
     </div>
   );

@@ -25,7 +25,7 @@ Trainer). Single dev + end user: Zak.
   `--font-heading`** (not `--font-mono`) — mono's fixed-width "i" was too wide
   and wasted space in the small inner ring. Chord pills at the bottom use 10.5px
   with 4px 6px padding to fit all keys single-line at 393px.
-- Tabs: **Learn · Circle · Write · Quiz**.
+- Tabs: **Learn · Circle · Write · Quiz · Settings**.
 
 ## The wheel — locked design choices (mockup v6)
 - **Pie slices**, two rings: outer = 12 major keys, inner = 12 relative minors.
@@ -99,6 +99,7 @@ Trainer). Single dev + end user: Zak.
   sharps/flats in a key, relative minor, name the key from its signature. Rounds
   are a fixed **10 questions** (`QUIZ_LENGTH`) with a progress bar and an
   **end screen** (score / %, message, Play again); switching mode restarts.
+- **Settings** — the toolbox standard: ☕ banner, text size, About.
 
 ## Audio
 iOS silent-switch bypass: the toolbox-standard **two-layer fix** (audioSession
